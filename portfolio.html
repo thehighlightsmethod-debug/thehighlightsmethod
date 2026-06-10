@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — The Highlights Method</title>
+  <meta name="description" content="Browse our portfolio of content strategy work for coaches, consultants, and agency founders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff;
+      --black: #111111;
+      --brown-dark: #6B4C35;
+      --brown-mid: #A0724A;
+      --brown-light: #f5ede6;
+      --brown-xlight: #faf5f1;
+      --border: #e8ddd6;
+      --text-muted: #6b6b6b;
+      --radius: 4px;
+      --radius-lg: 12px;
+      --shadow: 0 2px 20px rgba(107,76,53,0.08);
+      --shadow-lg: 0 8px 48px rgba(107,76,53,0.12);
+      --error: #c0392b;
+      --success: #2d6a4f;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; }
+    .nav-logo span { color: var(--brown-mid); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-back { font-size: 14px; color: var(--text-muted); transition: color .2s; }
+    .nav-back:hover { color: var(--black); }
+    .admin-toggle-btn {
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+    .admin-toggle-btn:hover { border-color: var(--brown-mid); color: var(--brown-dark); }
+    .admin-toggle-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-mid); margin-bottom: 14px; }
+    .page-header h1 { font-size: clamp(28px, 4vw, 48px); margin-bottom: 12px; }
+    .page-header p { color: var(--text-muted); font-size: 17px; max-width: 540px; }
+
+    /* ─── FILTERS ─── */
+    .gallery-controls {
+      padding: 32px 0 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--text-muted);
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ─── PUBLIC GALLERY ─── */
+    #public-view { padding: 40px 0 96px; }
+    .gallery-section { margin-bottom: 64px; }
+    .gallery-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .folder-icon { opacity: .5; }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .media-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--brown-xlight);
+      aspect-ratio: 4/3;
+      position: relative;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .media-item:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .media-item img, .media-item video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-item .play-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.25);
+    }
+    .media-item .play-overlay svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,.4)); }
+    .empty-folder {
+      grid-column: 1/-1;
+      padding: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .empty-folder svg { margin: 0 auto 12px; opacity: .3; display: block; }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,.9);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 90vw; max-height: 90vh; position: relative; }
+    .lightbox-inner img, .lightbox-inner video { max-width: 90vw; max-height: 80vh; border-radius: var(--radius-lg); }
+    .lightbox-close {
+      position: absolute; top: -40px; right: 0;
+      width: 32px; height: 32px;
+      background: none; border: none;
+      color: var(--white); font-size: 24px;
+      cursor: pointer; opacity: .7;
+      transition: opacity .2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── LOGIN OVERLAY ─── */
+    #login-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(255,255,255,.97);
+      align-items: center; justify-content: center;
+    }
+    #login-overlay.open { display: flex; }
+    .login-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      width: 100%; max-width: 400px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .login-card h2 { font-size: 26px; margin-bottom: 8px; }
+    .login-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+    .login-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; text-align: left; }
+    .login-field label { font-size: 13px; font-weight: 500; }
+    .login-field input {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .login-field input:focus { border-color: var(--brown-mid); }
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .login-btn:hover { background: var(--brown-dark); }
+    #login-error { color: var(--error); font-size: 13px; margin-top: 12px; display: none; }
+    .login-cancel { display: block; margin-top: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; transition: color .2s; }
+    .login-cancel:hover { color: var(--black); }
+
+    /* ─── ADMIN PANEL ─── */
+    #admin-view { display: none; padding: 40px 0 96px; }
+    .admin-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      margin-bottom: 36px;
+    }
+    .admin-title { font-size: 24px; font-weight: 700; }
+    .admin-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--brown-light);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+    .admin-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--brown-mid); }
+    .logout-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+    .logout-btn:hover { border-color: var(--error); color: var(--error); }
+
+    /* ─── CREATE FOLDER ─── */
+    .admin-section { margin-bottom: 48px; }
+    .admin-section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--brown-mid); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .admin-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .new-folder-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .new-folder-row input {
+      flex: 1; min-width: 200px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .new-folder-row input:focus { border-color: var(--brown-mid); }
+    .btn-brown {
+      padding: 11px 22px;
+      background: var(--brown-dark);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .btn-brown:hover { background: var(--brown-mid); }
+    .btn-danger {
+      padding: 6px 14px;
+      background: transparent;
+      color: var(--error);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-danger:hover { border-color: var(--error); background: #fff0f0; }
+
+    /* ─── ADMIN FOLDER LIST ─── */
+    .admin-folders { display: flex; flex-direction: column; gap: 24px; }
+    .admin-folder {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .admin-folder-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--brown-xlight);
+      gap: 12px;
+    }
+    .admin-folder-name { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .admin-folder-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .admin-folder-body { padding: 24px; }
+
+    /* ─── UPLOAD AREA ─── */
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      margin-bottom: 20px;
+    }
+    .upload-area:hover { border-color: var(--brown-mid); background: var(--brown-xlight); }
+    .upload-area.dragover { border-color: var(--brown-mid); background: var(--brown-light); }
+    .upload-area input[type="file"] { display: none; }
+    .upload-area svg { margin: 0 auto 10px; opacity: .4; display: block; }
+    .upload-area p { font-size: 14px; color: var(--text-muted); }
+    .upload-area p strong { color: var(--brown-mid); }
+    .upload-area .supported { font-size: 12px; margin-top: 4px; }
+
+    /* ─── ADMIN MEDIA GRID ─── */
+    .admin-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+    .admin-media-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--brown-xlight);
+      aspect-ratio: 4/3;
+      position: relative;
+      group: true;
+    }
+    .admin-media-item img, .admin-media-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .admin-media-item .item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .admin-media-item:hover .item-overlay { opacity: 1; }
+    .delete-item-btn {
+      background: var(--error);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .admin-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px; }
+    .upload-progress {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--brown-mid);
+      display: none;
+    }
+
+    /* ─── CONTACT FLOAT ─── */
+    .contact-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--brown-dark); color: var(--white);
+      padding: 13px 20px; border-radius: 99px;
+      font-size: 14px; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transition: all .25s;
+    }
+    .contact-float:hover { background: var(--brown-mid); transform: translateY(-2px); }
+
+    /* ─── EMPTY STATE ─── */
+    .no-folders {
+      text-align: center; padding: 80px 24px;
+      color: var(--text-muted);
+    }
+    .no-folders svg { margin: 0 auto 16px; opacity: .2; display: block; }
+    .no-folders h3 { font-size: 20px; margin-bottom: 8px; color: var(--black); }
+    .no-folders p { font-size: 15px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The <span>Highlights</span> Method</a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-back">← Back</a>
+      <button class="admin-toggle-btn" id="admin-toggle-btn" onclick="openLogin()">Admin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <span class="tag">Selected work</span>
+    <h1>Portfolio</h1>
+    <p>Real results for real experts — organized by client type and campaign.</p>
+  </div>
+</div>
+
+<!-- GALLERY CONTROLS -->
+<div class="container">
+  <div class="gallery-controls" id="gallery-controls">
+    <button class="filter-btn active" data-filter="all">All</button>
+  </div>
+</div>
+
+<!-- PUBLIC GALLERY VIEW -->
+<div id="public-view">
+  <div class="container" id="public-gallery">
+    <!-- Rendered by JS from localStorage data -->
+    <div class="no-folders" id="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <h3>Portfolio coming soon</h3>
+      <p>New work is on its way. Check back shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN VIEW -->
+<div id="admin-view">
+  <div class="container">
+    <div class="admin-header">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <h2 class="admin-title">Admin Panel</h2>
+        <div class="admin-badge">Administrator</div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+
+    <!-- Create Folder -->
+    <div class="admin-section">
+      <div class="admin-section-label">Create New Folder</div>
+      <div class="new-folder-row">
+        <input type="text" id="folder-name-input" placeholder="e.g. Coaches — Q1 2025" maxlength="60" aria-label="Folder name" onkeypress="if(event.key==='Enter')createFolder()" />
+        <button class="btn-brown" onclick="createFolder()">+ Create Folder</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Each folder appears as a section in the public portfolio. Files are stored in your browser's local storage.</p>
+    </div>
+
+    <!-- Folder List -->
+    <div class="admin-section">
+      <div class="admin-section-label">Your Folders</div>
+      <div class="admin-folders" id="admin-folders">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay">
+  <div class="login-card">
+    <h2>Admin Access</h2>
+    <p>Enter your password to access the portfolio manager.</p>
+    <div class="login-field">
+      <label for="admin-pass">Password</label>
+      <input type="password" id="admin-pass" placeholder="••••••••" onkeypress="if(event.key==='Enter')attemptLogin()" autofocus />
+    </div>
+    <button class="login-btn" onclick="attemptLogin()">Sign In</button>
+    <div id="login-error">Incorrect password. Please try again.</div>
+    <span class="login-cancel" onclick="closeLogin()">Cancel</span>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<!-- FLOATING CONTACT -->
+<a href="https://discord.com/users/5531982722440" target="_blank" rel="noopener" class="contact-float" aria-label="Contact us on Discord">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+  Contact Us
+</a>
+
+<script>
+  /* ─────────────────────────────────────────────────────────────
+     STORAGE HELPERS
+     Data is kept in localStorage as JSON:
+     portfolioFolders = [ { id, name, category, files: [{id, name, type, dataUrl}] } ]
+  ───────────────────────────────────────────────────────────── */
+  const STORAGE_KEY = 'thm_portfolio_v1';
+  const ADMIN_KEY   = 'thm_admin_session';
+  // ⚠ Change this password before deploying!
+  const ADMIN_PASSWORD = 'highlights2025';
+
+  function getData() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+  function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+  function isAdmin() { return sessionStorage.getItem(ADMIN_KEY) === '1'; }
+
+  /* ─── AUTH ─── */
+  function openLogin() {
+    if (isAdmin()) { showAdmin(); return; }
+    document.getElementById('login-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('admin-pass').focus(), 100);
+  }
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('open');
+    document.getElementById('admin-pass').value = '';
+    document.getElementById('login-error').style.display = 'none';
+  }
+  function attemptLogin() {
+    const pass = document.getElementById('admin-pass').value;
+    if (pass === ADMIN_PASSWORD) {
+      sessionStorage.setItem(ADMIN_KEY, '1');
+      closeLogin();
+      showAdmin();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+      document.getElementById('admin-pass').value = '';
+      document.getElementById('admin-pass').focus();
+    }
+  }
+  function logout() {
+    sessionStorage.removeItem(ADMIN_KEY);
+    showPublic();
+  }
+
+  /* ─── VIEW SWITCHING ─── */
+  function showAdmin() {
+    document.getElementById('public-view').style.display = 'none';
+    document.getElementById('admin-view').style.display = 'block';
+    document.getElementById('admin-toggle-btn').classList.add('active');
+    document.getElementById('admin-toggle-btn').textContent = 'Public View';
+    document.getElementById('admin-toggle-btn').onclick = showPublic;
+    renderAdmin();
+  }
+  function showPublic() {
+    document.getElementById('admin-view').style.display = 'none';
+    document.getElementById('public-view').style.display = 'block';
+    document.getElementById('admin-toggle-btn').classList.remove('active');
+    document.getElementById('admin-toggle-btn').textContent = isAdmin() ? 'Admin Panel' : 'Admin';
+    document.getElementById('admin-toggle-btn').onclick = isAdmin() ? showAdmin : openLogin;
+    renderPublic();
+  }
+
+  /* ─── FOLDER CREATION ─── */
+  function createFolder() {
+    const input = document.getElementById('folder-name-input');
+    const name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    const folders = getData();
+    const id = 'f_' + Date.now();
+    folders.push({ id, name, files: [] });
+    saveData(folders);
+    input.value = '';
+    renderAdmin();
+  }
+
+  function deleteFolder(id) {
+    if (!confirm('Delete this folder and all its files? This cannot be undone.')) return;
+    const folders = getData().filter(f => f.id !== id);
+    saveData(folders);
+    renderAdmin();
+  }
+
+  /* ─── FILE UPLOAD ─── */
+  function handleFiles(folderId, fileList) {
+    const folders = getData();
+    const folder = folders.find(f => f.id === folderId);
+    if (!folder) return;
+    const progress = document.getElementById('progress_' + folderId);
+    if (progress) { progress.style.display = 'block'; progress.textContent = 'Uploading…'; }
+
+    let loaded = 0;
+    const files = Array.from(fileList);
+    if (!files.length) return;
+
+    files.forEach(file => {
+      const allowed = ['image/jpeg','image/png','image/gif','image/webp','video/mp4','video/webm','video/quicktime'];
+      if (!allowed.includes(file.type)) {
+        alert(file.name + ' is not a supported file type (JPG, PNG, GIF, WebP, MP4, WebM, MOV).');
+        loaded++;
+        if (loaded === files.length) finishUpload(folderId, progress);
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        alert(file.name + ' exceeds the 50MB limit.');
+        loaded++;
+        if (loaded === files.length) finishUpload(folderId, progress);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        folder.files.push({ id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2), name: file.name, type: file.type, dataUrl: e.target.result });
+        loaded++;
+        if (progress) progress.textContent = 'Uploading… (' + loaded + '/' + files.length + ')';
+        if (loaded === files.length) {
+          saveData(folders);
+          finishUpload(folderId, progress);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function finishUpload(folderId, progress) {
+    if (progress) { progress.textContent = 'Done!'; setTimeout(() => { progress.style.display = 'none'; }, 1500); }
+    renderAdmin();
+  }
+
+  function deleteFile(folderId, fileId) {
+    const folders = getData();
+    const folder = folders.find(f => f.id === folderId);
+    if (!folder) return;
+    folder.files = folder.files.filter(f => f.id !== fileId);
+    saveData(folders);
+    renderAdmin();
+  }
+
+  /* ─── RENDER ADMIN ─── */
+  function renderAdmin() {
+    const folders = getData();
+    const container = document.getElementById('admin-folders');
+    if (!folders.length) {
+      container.innerHTML = '<p style="color:var(--text-muted);font-size:15px;padding:16px 0">No folders yet. Create your first folder above.</p>';
+      return;
+    }
+    container.innerHTML = folders.map(folder => `
+      <div class="admin-folder">
+        <div class="admin-folder-header">
+          <div class="admin-folder-name">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            ${escHtml(folder.name)}
+            <span style="font-size:13px;font-weight:400;color:var(--text-muted)">(${folder.files.length} file${folder.files.length !== 1 ? 's' : ''})</span>
+          </div>
+          <div class="admin-folder-actions">
+            <button class="btn-danger" onclick="deleteFolder('${folder.id}')">Delete folder</button>
+          </div>
+        </div>
+        <div class="admin-folder-body">
+          <div class="upload-area"
+            onclick="document.getElementById('upload_${folder.id}').click()"
+            ondragover="event.preventDefault();this.classList.add('dragover')"
+            ondragleave="this.classList.remove('dragover')"
+            ondrop="event.preventDefault();this.classList.remove('dragover');handleFiles('${folder.id}',event.dataTransfer.files)"
+            role="button" tabindex="0" aria-label="Upload files to ${escHtml(folder.name)}">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A0724A" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong>Click to upload</strong> or drag and drop</p>
+            <p class="supported">JPG, PNG, GIF, WebP, MP4, WebM, MOV — max 50MB each</p>
+            <input type="file" id="upload_${folder.id}" multiple accept="image/*,video/mp4,video/webm,video/quicktime" onchange="handleFiles('${folder.id}',this.files)" />
+          </div>
+          <div class="upload-progress" id="progress_${folder.id}"></div>
+          ${folder.files.length ? `
+            <div class="admin-media-grid">
+              ${folder.files.map(file => `
+                <div class="admin-media-item">
+                  ${file.type.startsWith('video') ? `<video src="${file.dataUrl}" muted playsinline></video>` : `<img src="${file.dataUrl}" alt="${escHtml(file.name)}" loading="lazy" />`}
+                  <div class="item-overlay">
+                    <button class="delete-item-btn" onclick="deleteFile('${folder.id}','${file.id}')">✕ Remove</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<div class="admin-empty">No files yet — upload above.</div>`}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ─── RENDER PUBLIC GALLERY ─── */
+  function renderPublic() {
+    const folders = getData();
+    const gallery = document.getElementById('public-gallery');
+    const emptyState = document.getElementById('empty-state');
+    const controls = document.getElementById('gallery-controls');
+
+    if (!folders.length || folders.every(f => !f.files.length)) {
+      emptyState.style.display = 'block';
+      controls.style.display = 'none';
+      return;
+    }
+
+    emptyState.style.display = 'none';
+    controls.style.display = 'flex';
+
+    // Rebuild filter buttons
+    controls.innerHTML = '<button class="filter-btn active" data-filter="all" onclick="filterGallery(\'all\',this)">All</button>';
+    folders.forEach(f => {
+      if (f.files.length) {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.dataset.filter = f.id;
+        btn.textContent = f.name;
+        btn.onclick = function() { filterGallery(f.id, this); };
+        controls.appendChild(btn);
+      }
+    });
+
+    // Render sections
+    gallery.innerHTML = folders.filter(f => f.files.length).map(folder => `
+      <div class="gallery-section" data-folder="${folder.id}">
+        <h2 class="gallery-section-title">
+          <svg class="folder-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          ${escHtml(folder.name)}
+        </h2>
+        <div class="media-grid">
+          ${folder.files.map((file, idx) => `
+            <div class="media-item" onclick="openLightbox('${folder.id}','${file.id}')" role="button" tabindex="0" aria-label="View ${escHtml(file.name)}" onkeypress="if(event.key==='Enter')openLightbox('${folder.id}','${file.id}')">
+              ${file.type.startsWith('video')
+                ? `<video src="${file.dataUrl}" muted playsinline></video><div class="play-overlay"><svg width="36" height="36" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>`
+                : `<img src="${file.dataUrl}" alt="${escHtml(file.name)}" loading="lazy" />`}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterGallery(folderId, btn) {
+    document.querySelectorAll('#gallery-controls .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-section').forEach(sec => {
+      sec.style.display = (folderId === 'all' || sec.dataset.folder === folderId) ? 'block' : 'none';
+    });
+  }
+
+  /* ─── LIGHTBOX ─── */
+  function openLightbox(folderId, fileId) {
+    const folders = getData();
+    const folder = folders.find(f => f.id === folderId);
+    if (!folder) return;
+    const file = folder.files.find(f => f.id === fileId);
+    if (!file) return;
+    const inner = document.getElementById('lightbox-inner');
+    inner.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>`;
+    if (file.type.startsWith('video')) {
+      const v = document.createElement('video');
+      v.src = file.dataUrl; v.controls = true; v.autoplay = true;
+      inner.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = file.dataUrl; img.alt = file.name;
+      inner.appendChild(img);
+    }
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightbox-inner').querySelector('video')?.pause();
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target:document.getElementById('lightbox')}); });
+
+  /* ─── UTIL ─── */
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  /* ─── INIT ─── */
+  if (isAdmin()) {
+    document.getElementById('admin-toggle-btn').textContent = 'Admin Panel';
+    document.getElementById('admin-toggle-btn').onclick = showAdmin;
+  }
+  renderPublic();
+</script>
+</body>
+</html>
