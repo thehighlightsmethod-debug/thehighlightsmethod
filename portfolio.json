@@ -1,0 +1,46 @@
+{
+  "folders": [
+    {
+      "name": "Coaches",
+      "files": [
+        "portfolio/Coaches/01.jpg",
+        "portfolio/Coaches/02.jpg",
+        "portfolio/Coaches/03.jpg",
+        "portfolio/Coaches/04.jpg"
+      ]
+    },
+    {
+      "name": "Consultants",
+      "files": [
+        "portfolio/Consultants/01.jpg",
+        "portfolio/Consultants/02.jpg",
+        "portfolio/Consultants/03.jpg"
+      ]
+    },
+    {
+      "name": "Agency Founders",
+      "files": [
+        "portfolio/Agency-Founders/01.jpg",
+        "portfolio/Agency-Founders/02.jpg",
+        "portfolio/Agency-Founders/03.jpg",
+        "portfolio/Agency-Founders/04.jpg",
+        "portfolio/Agency-Founders/05.jpg"
+      ]
+    },
+    {
+      "name": "Personal Brands",
+      "files": [
+        "portfolio/Personal-Brands/01.jpg",
+        "portfolio/Personal-Brands/02.jpg"
+      ]
+    },
+    {
+      "name": "Content Strategy",
+      "files": [
+        "portfolio/Content-Strategy/01.jpg",
+        "portfolio/Content-Strategy/02.jpg",
+        "portfolio/Content-Strategy/03.jpg"
+      ]
+    }
+  ]
+}
